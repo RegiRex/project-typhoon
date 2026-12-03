@@ -1,0 +1,38 @@
+# Game data must never be committed. This repository is public.
+# Bring your own disc; keep everything derived from it under build/.
+build/
+*.iso
+*.wbfs
+*.rvz
+*.wia
+*.gcm
+*.ciso
+*.nkit.*
+*.dol
+*.elf
+*.rel
+*.rso
+*.sel
+*.arc
+*.brres
+*.tpl
+*.thp
+*.brstm
+*.bin
+nand/
+fonts/
+saves/
+
+# Build and editor noise
+*.o
+*.obj
+*.a
+*.so
+*.apk
+*.aab
+.cache/
+.vscode/
+.idea/
+__pycache__/
+*.pyc
+.DS_Store
