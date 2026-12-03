@@ -21,7 +21,7 @@ That turns its results into lessons.
 
 - Claude: layout, this plan, the upstream survey, the `.gitignore` that
   keeps game files out.
-- Tanner: review and merge. Choose a licence (MIT suggested). Bring the
+- Tanner: review and merge (done; licence: GPL-3.0-or-later). Bring the
   primer from the earlier project into `docs/primer/`.
 - Checkpoint: you know what wiikit, pc-thelaststory and the decompilation
   each do, and why we build on them.
@@ -110,6 +110,5 @@ stay in its port.
 
 - The North American game ID and how far its executable differs from the
   European one (Milestone 1 answers this).
-- The licence for this repository.
 - Whether to keep using upstream wiikit as a submodule or fork it once the
   Android work starts.
