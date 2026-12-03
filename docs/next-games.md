@@ -144,9 +144,55 @@ Switch dumps and console keys, never shared.
 | [KevinBonnoron/xc2-decomp](https://github.com/KevinBonnoron/xc2-decomp) | Xenoblade Chronicles 2 | not checked | Matching decompilation, 68.6% of code by size |
 | [ScanMountGoat/xc3_lib](https://github.com/ScanMountGoat/xc3_lib) | Switch games' file formats | not checked | Model and texture tools |
 
-**3DS (Xenoblade Chronicles 3D):** no decompilation or port found. The
+### A note for later: the Wii U
+
+wiikit could one day grow to cover the Wii U. The processor side is the easy
+half: the Wii U's CPU is essentially three of the Wii's PowerPC cores, with
+the same instructions, so the translating part carries over, plus work to
+run three cores at once. Everything around it is different. Wii U programs
+are a different file format (`.rpx`, with libraries loaded at run time), the
+games call a real operating system's libraries instead of carrying their own
+copy of an SDK, and the graphics chip is an AMD design with its own command
+set and shaders, nothing like the Wii's. That means a new loader, stand-ins
+for the system libraries, and a new graphics backend, for which the Cemu
+emulator's source is the reference. It is a sibling of wiikit more than an
+extension of it: possible, but a project of its own.
+
+### Xenoblade Chronicles 3D (3DS)
+
+No decompilation, port or modding toolkit was found. The
 [Cutting Room Floor](https://www.tcrf.net/Xenoblade_Chronicles_3D) notes
-leftover debug text and source paths in its executable, nothing more.
+leftover debug text and source paths in its executable, an unused fourth
+map piece (`ma0602`), and a few file-layout oddities.
+
+What is unique to it, and could inspire dual-screen mods for the Android
+port (Thor, Duo and RG DDS all have two screens):
+
+- **Bottom screen**: the party's health and status, and a small mini-map,
+  moved off the main view so the top screen is mostly the world.
+- **Collection mode**: a model viewer and a jukebox, unlocked with tokens
+  from StreetPass, Play Coins or the Shulk amiibo. Music keeps playing with
+  the system closed. The Switch Definitive Edition dropped both, and amiibo.
+- **Controls**: the New 3DS C-stick and ZL/ZR, otherwise the Wii Classic
+  Controller layout.
+- Smaller changes: English voices only, a fixed subtitle typo.
+
+**Plan: recreate them as optional mods, not decompile them.** The 3DS
+version is a different program for a different processor (ARM), with no
+decompilation to start from, so decompiling it would be a second project as
+big as the first. Its features are simple to describe and can be rebuilt on
+top of the Wii version instead:
+
+1. A second-screen panel: party health, status and a mini-map, read from the
+   game's memory and drawn on the bottom screen. The Wii decompilation tells
+   us where those values live. The top screen can then hide the same HUD.
+2. A jukebox and model viewer, built from the music and models on the
+   player's own Wii disc. No 3DS files needed.
+3. Everything off by default, so the port still plays exactly like the Wii.
+
+The second-screen panel needs Typhoon's Android runtime to support two
+displays first, which the Last Story port will need anyway on the Duo and
+RG DDS.
 
 ## What could not be checked from here
 
