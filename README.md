@@ -64,6 +64,13 @@ Milestone 0 (repository set up). See [docs/PLAN.md](docs/PLAN.md).
 
 ## Licence
 
-Not chosen yet. wiikit and pc-thelaststory are MIT and the decompilation is
-CC0, so MIT is the natural fit. Nothing here covers the games themselves,
-which remain the property of their rights holders.
+GPL-3.0-or-later (see [LICENSE](LICENSE)). Copyleft: anyone who shares a
+modified version must share its source under the same terms.
+
+The projects we build on keep their own licences: wiikit and
+pc-thelaststory are MIT, the decompilation is CC0. Both may be used in a
+GPL project. Fixes we send upstream to wiikit go under wiikit's MIT
+licence, so every port can use them.
+
+Nothing here covers the games themselves, which remain the property of
+their rights holders.
