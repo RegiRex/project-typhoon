@@ -18,7 +18,7 @@ on them. Where something could not be confirmed, it says so.
 - **Other Xenoblade versions:** the Switch games have the most activity (a
   private Definitive Edition recompilation that reaches Colony 9, a playable
   Xenoblade 3 recompilation, an early Xenoblade X one, a Xenoblade 2
-  decompilation). Nothing was found for the 3DS version.
+  decompilation). Nothing was found for the 3DS version or the Wii U Xenoblade X.
 
 ---
 
@@ -144,9 +144,42 @@ Switch dumps and console keys, never shared.
 | [KevinBonnoron/xc2-decomp](https://github.com/KevinBonnoron/xc2-decomp) | Xenoblade Chronicles 2 | not checked | Matching decompilation, 68.6% of code by size |
 | [ScanMountGoat/xc3_lib](https://github.com/ScanMountGoat/xc3_lib) | Switch games' file formats | not checked | Model and texture tools |
 
-**3DS (Xenoblade Chronicles 3D):** no decompilation or port found. The
+### Xenoblade Chronicles X on Wii U
+
+No decompilation, recompilation or native port of the Wii U original was
+found. The Wii U's processor is PowerPC like the Wii's, so the approach
+would be the same in principle, but wiikit only reads Wii and GameCube
+executables, and no Wii U static recompiler turned up in this search. Today
+the Wii U version is played through the Cemu emulator. The only native work
+on the game is the Switch Definitive Edition recompilation above
+(`jmars125/xcx-recomp`), which is a different executable (ARM64) and cannot
+be reused for the Wii U disc. If nobody does it first, a Wii U port would
+need its own recompiler front end for Wii U executables (`.rpx`), on top of
+whatever runtime pieces Typhoon ends up sharing.
+
+### Xenoblade Chronicles 3D (3DS)
+
+No decompilation, port or modding toolkit was found. The
 [Cutting Room Floor](https://www.tcrf.net/Xenoblade_Chronicles_3D) notes
-leftover debug text and source paths in its executable, nothing more.
+leftover debug text and source paths in its executable, an unused fourth
+map piece (`ma0602`), and a few file-layout oddities.
+
+What is unique to it, and could inspire dual-screen mods for the Android
+port (Thor, Duo and RG DDS all have two screens):
+
+- **Bottom screen**: the party's health and status, and a small mini-map,
+  moved off the main view so the top screen is mostly the world.
+- **Collection mode**: a model viewer and a jukebox, unlocked with tokens
+  from StreetPass, Play Coins or the Shulk amiibo. Music keeps playing with
+  the system closed. The Switch Definitive Edition dropped both, and amiibo.
+- **Controls**: the New 3DS C-stick and ZL/ZR, otherwise the Wii Classic
+  Controller layout.
+- Smaller changes: English voices only, a fixed subtitle typo.
+
+For a Wii-based Android port, the bottom screen idea is the practical one:
+draw the party panel and a mini-map on the second screen and keep the main
+view clear. A model viewer and jukebox are possible later, built from the
+game's own files on the player's disc.
 
 ## What could not be checked from here
 
